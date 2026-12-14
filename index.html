@@ -184,7 +184,8 @@
   table.pk td.wl{font-family:var(--cond);font-size:15px;color:var(--muted);text-align:right;white-space:nowrap}
   table.pk td.pts{font-family:var(--anton);font-size:17px;font-variant-numeric:tabular-nums;color:var(--bright);text-align:right;width:74px}
   .pk-tag{display:inline-block;margin-left:9px;font-family:var(--cond);font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--accent);padding:2px 8px;border-radius:20px;vertical-align:middle}
-  .pk-note{padding:15px 14px;text-align:center;font-family:var(--cond);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--divider)}
+  .pk tr.pk-gap td{text-align:center;color:var(--dim);padding:4px 0;letter-spacing:2px;font-size:12px}
+.pk-note{padding:15px 14px;text-align:center;font-family:var(--cond);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--divider)}
   .pk-src{font-family:var(--cond);font-size:12.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim-2);margin-top:12px;text-align:right}
   .pk-src a{color:var(--dim);text-decoration:underline}
   .skel .sbar{display:block;background:var(--badge);border-radius:4px;height:13px}
@@ -1080,7 +1081,14 @@
       // Before any games are final everyone is rank 1, which reads as a bug. Dash it instead.
       var played=0;
       ents.forEach(function(e){var r=(e.score||{}).record||{};played+=(r.wins||0)+(r.losses||0)+(r.ties||0);});
-      var html=ents.map(function(e,i){
+      // Top 10 only. Brad and Fred stay on the board even when they fall outside it.
+      var TOP=10, total=ents.length;
+      var show=ents.slice(0,TOP);
+      var extra=ents.slice(TOP).filter(function(e){
+        var nm=((e.name||'').trim())||((e.member||{}).displayName||'');
+        return !!hostTag(nm);
+      });
+      function rowOf(e,i){
         var sc=e.score||{}, rec=sc.record||{};
         var nm=((e.name||'').trim())||((e.member||{}).displayName||'Entry');
         var w=rec.wins||0, l=rec.losses||0, t=rec.ties||0;
@@ -1090,9 +1098,14 @@
           '<td class="ent">'+pesc(nm)+(tag?'<span class="pk-tag">'+tag+'</span>':'')+'</td>'+
           '<td class="wl">'+w+'-'+l+(t?'-'+t:'')+'</td>'+
           '<td class="pts">'+(sc.overallScore||0)+'</td></tr>';
-      }).join('');
+      }
+      var html=show.map(rowOf).join('');
+      if(extra.length){
+        html+='<tr class="pk-gap" aria-hidden="true"><td colspan="4">&middot;&nbsp;&middot;&nbsp;&middot;</td></tr>';
+        html+=extra.map(function(e){return rowOf(e,ents.indexOf(e));}).join('');
+      }
       body.innerHTML=html;
-      note(played?'':'Week 1 is underway. Standings fill in as games go final.');
+      note(played?(total>TOP?'Top 10 of '+total+' entries.':''):'Week 1 is underway. Standings fill in as games go final.');
     }
     function load(){
       fetch(API,{credentials:'omit'})
