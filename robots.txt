@@ -1,0 +1,5 @@
+# robots.txt - It's Monday Y'All. Everyone may crawl; we want to be read and cited.
+User-agent: *
+Allow: /
+Disallow: /index-backup
+Sitemap: https://itsmondayyall.com/sitemap.xml

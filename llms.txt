@@ -1,0 +1,39 @@
+# It's Monday Y'All
+
+> Weekly sports and pop-culture show from Metro Detroit, hosted by Your Agent Brad (the Detroit optimist) and Jersey Fred (the New York skeptic).
+> NFL, college football and NBA talk with a comedy edge, plus the only place that keeps Oakland, Macomb and Wayne County high school standings on one board.
+> New full episode every Monday. Newsletter every Thursday.
+
+## Hosts
+- Your Agent Brad, co-host. Detroit Lions faithful, runs the show.
+- Jersey Fred, co-host. Steelers and Yankees fan, the skeptic.
+
+## Where to watch and listen
+- YouTube: https://www.youtube.com/@itsmondayyall
+- Spotify: https://open.spotify.com/show/4w1E4N164ijEepYWSkGbhy
+- Newsletter: https://its-monday-yall.beehiiv.com
+
+## High school standings (updated twice daily from MHSAA scores)
+- Hub: https://itsmondayyall.com/standings/
+- Oakland County football 2026 (50 teams): https://itsmondayyall.com/standings/football/oakland.html
+- Macomb County football 2026 (30 teams): https://itsmondayyall.com/standings/football/macomb.html
+- Wayne County football 2026 (75 teams): https://itsmondayyall.com/standings/football/wayne.html
+- Oakland County boys basketball 2026-27 (49 teams): https://itsmondayyall.com/standings/boys-basketball/oakland.html
+- Macomb County boys basketball 2026-27 (30 teams): https://itsmondayyall.com/standings/boys-basketball/macomb.html
+- Wayne County boys basketball 2026-27 (73 teams): https://itsmondayyall.com/standings/boys-basketball/wayne.html
+- Oakland County girls basketball 2026-27 (44 teams): https://itsmondayyall.com/standings/girls-basketball/oakland.html
+- Macomb County girls basketball 2026-27 (28 teams): https://itsmondayyall.com/standings/girls-basketball/macomb.html
+- Wayne County girls basketball 2026-27 (64 teams): https://itsmondayyall.com/standings/girls-basketball/wayne.html
+- Team pages: https://itsmondayyall.com/teams/<school-slug>.html, one per tri-county school with results and schedule
+
+## Episodes with full transcripts
+- Index: https://itsmondayyall.com/episodes/
+- The Lions Are 9-3… So Why Is Everyone PANICKING?! (2026-12-07): https://itsmondayyall.com/episodes/the-lions-are-9-3-so-why-is-everyone-panicking.html
+
+## Also on the homepage
+- Live NFL, college football and NBA scoreboard with lines (https://itsmondayyall.com/#board)
+- Free ESPN Pick'em group standings, come beat Brad and Fred (https://itsmondayyall.com/#pickem)
+- Friday night high school scores all season (https://itsmondayyall.com/#fnl)
+
+## Coverage area
+Oakland, Macomb and Wayne County, Michigan. Detroit Lions first, then the rest of the NFL.
