@@ -487,7 +487,7 @@
 </header>
 
 <!-- ================= LIVE TICKER ================= -->
-<!-- Auto-fed from the free ESPN MLB scoreboard (no key). JS below replaces the
+<!-- Auto-fed from the free ESPN scoreboards (no key). JS below replaces the
      fallback set on load and refreshes every 60s. To switch leagues when the
      season changes, edit TICKER_SPORT in the script at the bottom of this file. -->
 <div class="ticker">
@@ -498,7 +498,7 @@
       <span><b class="lg">NFL</b>&nbsp; Football is back &nbsp;<span class="lg">·</span></span>
       <span><b class="lg">CFB</b>&nbsp; College football Week 1 &nbsp;<span class="lg">·</span></span>
       <span><b class="lg">IMY</b>&nbsp; New episode every Monday &nbsp;<span class="lg">·</span></span>
-      <span><b class="lg">MLB</b>&nbsp; Pennant races heating up &nbsp;<span class="lg">·</span></span>
+      <span><b class="lg">NBA</b>&nbsp; Pistons back on the floor &nbsp;<span class="lg">·</span></span>
     </div>
   </div>
 </div>
@@ -558,7 +558,7 @@
     <div class="filters" id="boardFilters">
       <button class="pill" data-lg="nfl">NFL</button>
       <button class="pill" data-lg="cfb">College</button>
-      <button class="pill" data-lg="mlb">MLB</button>
+      <button class="pill" data-lg="nba">NBA</button>
     </div>
   </div>
 
@@ -788,7 +788,7 @@
   var TICKER_SOURCES = [
     { sport:'football/nfl',              label:'NFL', sep:'@' },
     { sport:'football/college-football', label:'CFB', sep:'@' },
-    { sport:'baseball/mlb',              label:'MLB', sep:'@' }
+    { sport:'basketball/nba',            label:'NBA', sep:'@' }
   ];
   (function(){
     var track=document.getElementById('tickTrack');
@@ -952,7 +952,7 @@
   var LEAGUES={
       nfl:{path:'football/nfl',              label:'NFL', weekly:true, odds:true},
       cfb:{path:'football/college-football', label:'CFB', weekly:true, odds:true},
-      mlb:{path:'baseball/mlb',              label:'MLB'}
+      nba:{path:'basketball/nba',            label:'NBA'}
     };
     var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
     // College Saturdays get the college board first; otherwise lead with the NFL
