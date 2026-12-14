@@ -112,21 +112,9 @@
   .sub-card button{background:var(--bg);color:#fff;border:0;border-radius:6px;padding:12px;cursor:pointer;font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:1.5px;text-transform:uppercase}
   .form-ok{font-family:var(--cond);letter-spacing:1px;text-transform:uppercase;font-size:14px;color:#fff;margin-top:8px;display:none}
 
-  /* friday night lights */
-  .fnl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-  .fnl-day{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:8px}
-  .fnl-day:first-child{margin-top:0}
-  .fnl-day .d{font-family:var(--anton);font-size:19px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink)}
-  .fnl-day .rule{flex:1;height:1px;background:var(--divider)}
-  .fnl-day .ct{font-family:var(--cond);font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
-  .fnl-msg{grid-column:1/-1;font-family:var(--cond);font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:24px 0;text-align:center}
-  .fnl-src{font-family:var(--cond);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim-2);margin-top:12px;text-align:right}
-  .fnl-more{grid-column:1/-1;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:none;border:1px dashed var(--ghost);border-radius:7px;padding:11px;cursor:pointer;transition:.15s}
-  .fnl-more:hover{color:#fff;border-color:var(--dim)}
   .game .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
   @media(max-width:1240px){.game .nm{max-width:140px}}
-  @media(max-width:980px){.fnl-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.fnl-grid{grid-template-columns:1fr}.game .nm{max-width:none}}
+    @media(max-width:560px){.game .nm{max-width:none}}
 
   /* football wire */
   .wire{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
@@ -478,7 +466,6 @@
       <a href="#pickem">Pick'em</a>
       <a href="/standings/">Standings</a>
       <a href="#recent">Hot Takes</a>
-      <a href="#fnl">Friday Night</a>
     </nav>
     <div class="nav-right">
       <a href="https://www.youtube.com/@itsmondayyall?sub_confirmation=1" target="_blank" rel="noopener" class="btn-sub">&#9654; Subscribe</a>
@@ -576,15 +563,15 @@
   <div class="hs" id="hs">
     <div class="hs-label">
       <span class="eb">The Watch List</span>
-      <span class="ti">This Week in Football</span>
-      <span class="su">Week of Sep 14</span>
+      <span class="ti">This Week in Sports</span>
+      <span class="su">Week of Dec 14</span>
     </div>
     <div class="hs-pills">
-      <div class="hs-pill one"><span class="rk">HS</span><span class="sn">Seaholm at Groves headlines 80 tri-county games Friday night</span></div>
-      <div class="hs-pill"><span class="rk">NFL</span><span class="sn">Lions open 1-0 after a 31-30 OT win. Mahomes back tonight, 8:15</span></div>
-      <div class="hs-pill"><span class="rk">CFB</span><span class="sn">Michigan 2-0 after beating Oklahoma, hosts UTEP Saturday 3:30</span></div>
+      <div class="hs-pill one"><span class="rk">NFL</span><span class="sn">Lions 10-3 after handling the Titans. Sunday night in Minnesota, 8:20, both teams 10-3</span></div>
+      <div class="hs-pill"><span class="rk">CFB</span><span class="sn">Playoff opens Friday: BYU at Indiana, 8:00. Tennessee-Iowa, Texas-Boise, Miami-Texas Tech Saturday</span></div>
+      <div class="hs-pill"><span class="rk">NBA</span><span class="sn">Pistons 15-9 after a loss in Indy. Nets tonight at 7, Suns Wednesday</span></div>
     </div>
-    <a class="hs-more" href="#fnl">HS scores →</a>
+    <a class="hs-more" href="/standings/">HS standings →</a>
   </div>
 </section>
 
@@ -605,28 +592,6 @@
     </table>
   </div>
   <div class="pk-src">Standings via <a href="https://fantasy.espn.com/games/nfl-pickem-2026/group?id=222d7fa0-4a07-4ee9-8d06-8ea15d219912&amp;joining=true" target="_blank" rel="noopener">ESPN Pick'em</a>. Free to play.</div>
-</section>
-
-<!-- ================= FRIDAY NIGHT LIGHTS ================= -->
-<!-- Metro Detroit HS football, live from the MHSAA Score Center endpoint (public record, attributed).
-     Tri-county school roster baked below in JS; window = this week's Thu-Sat. -->
-<section class="wrap sec" id="fnl">
-  <div class="sec-head">
-    <div style="display:flex;align-items:baseline;gap:16px">
-      <span class="title">Friday Night <span class="accent">Lights</span></span>
-      <span class="subt">Metro Detroit HS football</span>
-    </div>
-    <div class="filters" id="fnlFilters">
-      <button class="pill active" data-c="all">All</button>
-      <button class="pill" data-c="O">Oakland</button>
-      <button class="pill" data-c="M">Macomb</button>
-      <button class="pill" data-c="W">Wayne</button>
-    </div>
-  </div>
-  <div class="fnl-grid" id="fnlGrid">
-    <div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div><div class="game skel" aria-hidden="true"><div class="gm"><span class="bar" style="width:58px"></span><span class="bar" style="width:40px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:92px"></span></span><span class="bar" style="width:20px"></span></div><div class="team"><span class="who"><span class="abbr"></span><span class="bar" style="width:78px"></span></span><span class="bar" style="width:20px"></span></div></div>
-  </div>
-  <div class="fnl-src">Schedules &amp; scores via <a href="https://my.mhsaa.com/Sports/Score-Center" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:underline">MHSAA Score Center</a></div>
 </section>
 
 <!-- ================= HS STANDINGS ================= -->
@@ -770,7 +735,6 @@
     <nav class="foot-nav">
       <a href="#top">The Show</a>
       <a href="#board">Scores</a>
-      <a href="#fnl">Friday Night</a>
       <a href="#rundown">Submit a Tip</a>
       <a href="#rundown">Contact</a>
     </nav>
@@ -857,77 +821,6 @@
     pace();
     load();
     setInterval(load,60000);
-  })();
-
-  // ===== FRIDAY NIGHT LIGHTS — Metro Detroit HS football (MHSAA Score Center, public record) =====
-  (function(){
-    var grid=document.getElementById('fnlGrid');
-    if(!grid||!window.fetch) return;
-    // Tri-county varsity roster, derived from MHSAA conference schedules (O=Oakland, M=Macomb, W=Wayne)
-    var SCHOOLS={"Arts & Technology Academy of Pontiac":"O","Auburn Hills Avondale":"O","Auburn Hills Oakland Christian":"O","Berkley":"O","Birmingham Groves":"O","Birmingham Seaholm":"O","Bloomfield Hills":"O","Bloomfield Hills Brother Rice":"O","Bloomfield Hills Cranbrook Kingswood":"O","Clarkston":"O","Clarkston Everest Collegiate":"O","Clawson":"O","Detroit Catholic Central":"O","Detroit Country Day":"O","Farmington":"O","Ferndale":"O","Hazel Park":"O","Lake Orion":"O","Madison Heights Bishop Foley":"O","Madison Heights Lamphere":"O","Madison Heights Madison":"O","Milford":"O","North Farmington":"O","Novi":"O","Oak Park":"O","Orchard Lake St Mary's":"O","Ortonville Brandon":"O","Oxford":"O","Pontiac":"O","Pontiac Notre Dame Prep":"O","Rochester":"O","Rochester Adams":"O","Rochester Hills Lutheran Northwest":"O","Rochester Hills Stoney Creek":"O","Royal Oak":"O","Royal Oak Shrine Catholic":"O","South Lyon":"O","South Lyon East":"O","Southfield Arts & Technology":"O","Southfield Bradford Academy":"O","Troy":"O","Troy Athens":"O","Walled Lake Central":"O","Walled Lake Northern":"O","Walled Lake Western":"O","Waterford Kettering":"O","Waterford Mott":"O","Waterford Our Lady of the Lakes":"O","West Bloomfield":"O","White Lake Lakeland":"O",
-    "Center Line":"M","Clinton Township Chippewa Valley":"M","Clinton Township Clintondale":"M","Eastpointe":"M","Fraser":"M","Harrison Township L'Anse Creuse":"M","Macomb Dakota":"M","Macomb L'Anse Creuse North":"M","Macomb Lutheran North":"M","Mount Clemens":"M","New Baltimore Anchor Bay":"M","New Haven":"M","Romeo":"M","Roseville":"M","St Clair Shores Lake Shore":"M","St Clair Shores Lakeview":"M","St Clair Shores South Lake":"M","Sterling Heights":"M","Sterling Heights Parkway Christian":"M","Sterling Heights Stevenson":"M","Utica":"M","Utica Eisenhower":"M","Utica Ford":"M","Warren Cousino":"M","Warren De La Salle Collegiate":"M","Warren Fitzgerald":"M","Warren Lincoln":"M","Warren Michigan Collegiate":"M","Warren Mott":"M","Warren Woods Tower":"M",
-    "Allen Park":"W","Allen Park Cabrini":"W","Belleville":"W","Brownstown Woodhaven":"W","Canton":"W","Dearborn":"W","Dearborn Divine Child":"W","Dearborn Edsel Ford":"W","Dearborn Fordson":"W","Dearborn Heights Annapolis":"W","Dearborn Heights Crestwood":"W","Dearborn Heights Robichaud":"W","Detroit Cass Tech":"W","Detroit Central":"W","Detroit Cody":"W","Detroit Communication Media Arts":"W","Detroit Community":"W","Detroit Denby":"W","Detroit Douglass":"W","Detroit East English":"W","Detroit Edison":"W","Detroit Henry Ford":"W","Detroit Leadership Academy":"W","Detroit Lincoln-King":"W","Detroit Loyola":"W","Detroit Martin Luther King":"W","Detroit Mumford":"W","Detroit Northwestern":"W","Detroit Old Redford":"W","Detroit Osborn":"W","Detroit Pershing":"W","Detroit Renaissance":"W","Detroit Southeastern":"W","Detroit U of D Jesuit":"W","Detroit University Prep":"W","Detroit University Prep Science & Math":"W","Detroit Voyageur College Prep":"W","Detroit Western":"W","Ecorse":"W","Flat Rock":"W","Garden City":"W","Gibraltar Carlson":"W","Grosse Ile":"W","Grosse Pointe North":"W","Grosse Pointe South":"W","Grosse Pointe Woods University Liggett":"W","Hamtramck":"W","Harper Woods":"W","Harper Woods Chandler Park":"W","Lincoln Park":"W","Livonia Churchill":"W","Livonia Clarenceville":"W","Livonia Franklin":"W","Livonia Stevenson":"W","Lutheran Westland":"W","Melvindale":"W","Melvindale Academy for Business & Tech":"W","New Boston Huron":"W","Northville":"W","Plymouth":"W","Redford Thurston":"W","Redford Union":"W","Redford Westfield Prep":"W","River Rouge":"W","Riverview":"W","Riverview Gabriel Richard (BV)":"W","Romulus":"W","Romulus Summit Academy North":"W","Salem":"W","Southgate Anderson":"W","Taylor":"W","Trenton":"W","Wayne Memorial":"W","Westland John Glenn":"W","Wyandotte Roosevelt":"W"};
-    var CN={O:'Oakland',M:'Macomb',W:'Wayne'};
-    var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var curC='all', lastGames=[], expanded={};
-    function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-    function fmtDate(dt){return (dt.getMonth()+1)+'/'+dt.getDate()+'/'+dt.getFullYear();}
-    function windowDates(){ // the football weekend (Thu-Sat) this page should show
-      var now=new Date(), d=now.getDay(), thu=new Date(now);
-      if(d>=4){ thu.setDate(now.getDate()-(d-4)); }      // Thu/Fri/Sat: current weekend
-      else if(d===3){ thu.setDate(now.getDate()+1); }    // Wed: upcoming weekend
-      else { thu.setDate(now.getDate()-(d+4)); }         // Sun-Tue: last weekend's finals
-      var sat=new Date(thu); sat.setDate(thu.getDate()+2);
-      return [thu,sat];
-    }
-    function gameCard(g){
-      var county=SCHOOLS[g.HostTeamName]||SCHOOLS[g.AwayTeamName]||'';
-      var hs=g.HostScore, as=g.AwayScore;
-      var done=(hs!=null&&hs!==''&&as!=null&&as!=='');
-      var hn=parseInt(hs,10), an=parseInt(as,10);
-      var status=done?'<span class="final">Final</span>':'<span class="final">'+esc(g.ContestTime||'')+'</span>';
-      function row(name,sc,win){return '<div class="team'+(win?' win':'')+'"><span class="who"><span class="nm">'+esc(name)+'</span></span><span class="scr">'+esc(sc)+'</span></div>';}
-      return '<div class="game">'+
-        '<div class="gm"><span>'+esc(CN[county]||'Metro')+'</span>'+status+'</div>'+
-        row(g.AwayTeamName, done?as:'', done&&an>hn)+
-        row(g.HostTeamName, done?hs:'', done&&hn>an)+'</div>';
-    }
-    function render(){
-      var games=lastGames.filter(function(g){ return curC==='all'||SCHOOLS[g.HostTeamName]===curC||SCHOOLS[g.AwayTeamName]===curC; });
-      if(!games.length){ grid.innerHTML='<div class="fnl-msg">No games in this window.</div>'; return; }
-      var byDate={};
-      games.forEach(function(g){ var k=(g.ContestDateWithYear||'').slice(0,10); (byDate[k]=byDate[k]||[]).push(g); });
-      var html='', LIMIT=12;
-      Object.keys(byDate).sort().forEach(function(k){
-        var dt=new Date(k+'T12:00:00'); var list=byDate[k];
-        list.sort(function(a,b){ return (a.HostTeamName||'').localeCompare(b.HostTeamName||''); });
-        html+='<div class="fnl-day"><span class="d">'+DAYS[dt.getDay()]+' '+(dt.getMonth()+1)+'/'+dt.getDate()+'</span><span class="rule"></span><span class="ct">'+list.length+' games</span></div>';
-        var open=expanded[k]||list.length<=LIMIT;
-        html+=(open?list:list.slice(0,LIMIT)).map(gameCard).join('');
-        if(!open){ html+='<button class="fnl-more" data-k="'+k+'">Show all '+list.length+' games</button>'; }
-      });
-      grid.innerHTML=html;
-      grid.querySelectorAll('.fnl-more').forEach(function(b){
-        b.addEventListener('click',function(){ expanded[b.getAttribute('data-k')]=true; render(); });
-      });
-    }
-    function load(){
-      var w=windowDates();
-      var url='https://my.mhsaa.com/DesktopModules/MHSAA-Endpoint/handlers/ContestWithParticipantDepotSearch.ashx?Method=ScoreCenterSearch&Level=V&UserId=-1&Sport=BFB&Conference=0&StartDate='+encodeURIComponent(fmtDate(w[0]))+'&EndDate='+encodeURIComponent(fmtDate(w[1]));
-      fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
-        var all=Array.isArray(d)?d:[];
-        lastGames=all.filter(function(g){ return SCHOOLS[g.HostTeamName]||SCHOOLS[g.AwayTeamName]; });
-        render();
-      }).catch(function(){ if(!grid.querySelector('.game')) grid.innerHTML='<div class="fnl-msg">Scores are taking a breather. Check back soon.</div>'; });
-    }
-    document.querySelectorAll('#fnlFilters .pill').forEach(function(p){
-      p.addEventListener('click',function(){
-        document.querySelectorAll('#fnlFilters .pill').forEach(function(x){x.classList.remove('active');});
-        p.classList.add('active'); curC=p.getAttribute('data-c'); render();
-      });
-    });
-    load();
-    setInterval(load,120000); // Friday-night scores refresh every 2 min
   })();
 
   // ===== THE FOOTBALL WIRE — trending headlines (ESPN public news feeds) =====
