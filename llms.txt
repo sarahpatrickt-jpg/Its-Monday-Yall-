@@ -21,7 +21,7 @@
 - Oakland County boys basketball 2026-27 (50 teams): https://itsmondayyall.com/standings/boys-basketball/oakland.html
 - Macomb County boys basketball 2026-27 (30 teams): https://itsmondayyall.com/standings/boys-basketball/macomb.html
 - Wayne County boys basketball 2026-27 (73 teams): https://itsmondayyall.com/standings/boys-basketball/wayne.html
-- Oakland County girls basketball 2026-27 (44 teams): https://itsmondayyall.com/standings/girls-basketball/oakland.html
+- Oakland County girls basketball 2026-27 (45 teams): https://itsmondayyall.com/standings/girls-basketball/oakland.html
 - Macomb County girls basketball 2026-27 (28 teams): https://itsmondayyall.com/standings/girls-basketball/macomb.html
 - Wayne County girls basketball 2026-27 (68 teams): https://itsmondayyall.com/standings/girls-basketball/wayne.html
 - Team pages: https://itsmondayyall.com/teams/<school-slug>.html, one per tri-county school with results and schedule
